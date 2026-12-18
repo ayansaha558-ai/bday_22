@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", system-ui, sans-serif;
+  --font-letter: "Fraunces", Georgia, serif;
+
+  /* Potato palette */
+  --color-potato: #c6894b;
+  --color-potato-dark: #6e451e;
+  --color-potato-mid: #a66c32;
+  --color-blush: #e89b9b;
+
+  /* Mood backgrounds */
+  --color-fun-1: #ff8fb1;
+  --color-fun-2: #ffd36e;
+  --color-fun-3: #8ee6d0;
+  --color-soft-1: #241733;
+  --color-soft-2: #3a2a4d;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-display);
+  background: #1a1025;
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+::selection {
+  background: var(--color-fun-1);
+  color: #fff;
+}
+
+/* Hide scrollbar but keep scroll */
+::-webkit-scrollbar {
+  width: 0;
+  background: transparent;
+}
+
+/* =====================================================================
+ *  FINALE — mobile-only board zoom + horizontal swipe.
+ *  Chhoti screen par landscape boards ko bada kar ke swipe-able banata hai.
+ *  md: (>=768px) par sab reset → DESKTOP bilkul pehle jaisa (koi change nahi).
+ * ===================================================================== */
+.board-scroller {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.board-scroller::-webkit-scrollbar {
+  display: none;
+}
+.board-zoom {
+  width: 160vw;          /* mobile: board bada (swipe karke kinare dekho) */
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (min-width: 768px) {
+  .board-scroller {
+    overflow: visible;   /* desktop: no inner scroll */
+  }
+  .board-zoom {
+    width: 100%;         /* desktop: exactly pehle jaisa (full width) */
+  }
+}

@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 
 import ScrollSection from "../../../../shared/components/ScrollSection";
 import MemoryBoard from "../../../../shared/components/MemoryBoard";
@@ -7,6 +7,7 @@ import NoteBoard from "../../../../shared/components/NoteBoard";
 import LetterBoard from "../../../../shared/components/LetterBoard";
 import CelebrationBoard from "../../../../shared/components/CelebrationBoard";
 import { useFlow } from "../../../../shared/hooks/useFlow";
+import { preloadSrcs } from "../../../../config/audioManager";
 import {
   memories,
   reasonsPhotos,
@@ -45,6 +46,19 @@ const SKY =
 export default function FinalePage() {
   const rootRef = useRef(null);
   const { goBack } = useFlow();
+
+  // Preload every photo's song the moment the finale opens (memories first, in
+  // view-order) so tapping a photo starts its music INSTANTLY — before the
+  // photo finishes growing — instead of waiting on a first-tap download.
+  useEffect(() => {
+    preloadSrcs([
+      ...memories.map((m) => m.music),
+      ...reasonsPhotos.map((m) => m.music),
+      ...notePhotos.map((m) => m.music),
+      ...letterPhotos.map((m) => m.music),
+      celebration.music,
+    ]);
+  }, []);
 
   return (
     <div

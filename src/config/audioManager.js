@@ -58,6 +58,17 @@ export function loadTracks(tracks) {
   });
 }
 
+// Warm up photo-overlay songs ahead of time. Creating the Howl begins loading
+// + decoding the file NOW, so the FIRST tap on a photo plays its music
+// instantly (while the photo is still growing) instead of waiting for the file
+// to download + decode on the click itself. Idempotent: an already-warmed src
+// is skipped, and playSrc reuses the exact same instance.
+export function preloadSrcs(srcs = []) {
+  srcs.forEach((src) => {
+    if (src && !bySrc[src]) bySrc[src] = makeHowl(src, true, null);
+  });
+}
+
 function cancelStop(howl) {
   const t = pendingStops.get(howl);
   if (t) {
